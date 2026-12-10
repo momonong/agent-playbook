@@ -76,6 +76,8 @@ Windows、Linux、macOS 使用同一份文字；**不用改路徑、commit、變
 
 ## 共用 API 服務
 
+使用家中 4090 或 DGX Spark 跑模型時，先看[家用模型 API 接入](docs/home-model-api-integration.md)，按使用情境選擇網站試用、後端 API、同機執行端或已授權的私有路徑。模型、憑證、重試及應用驗收依各入口契約。
+
 共用雲端／本地模型 API、配額與供應商路由接入先讀[服務指南](guides/service-integration.md#api-配額與供應商路由api-quota-broker)及[可交給新專案的接入說明](docs/quota-project-integration.md)，再讀其固定 Broker SHA 的完整 SDK／API／維運手冊。新版使用 SDK 2.0、各專案 token 與加密 HTTPS；舊 Gateway 共用 token 的限制分開辨識。完整契約由 Broker 維護，不在 Playbook 複製另一套。
 
 這是應用後端的共用服務；文件更新不自動切換既有服務或 Codex／agy 模型呼叫，也不表示 Calcifer 已接入。接入索引隨固定指南 Markdown 快照安裝，SDK 與 token 另由維護者交付；[本次遷移映射](docs/migration-2026-09-30.md#2026-11-14-quota-共用接入與-codex-入口)取代 [2026-10-12 入口](docs/update-2026-10-12.md)中以舊 client-integration 為首次接入的部分。

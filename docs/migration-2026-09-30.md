@@ -245,3 +245,8 @@ Caveman 固定 `JuliusBrussee/caveman` commit `bad48a0e1df55e05e3f52249afa35ecc1
 ## 2026-12-12 正式站 API 文件
 
 [家用模型 API 接入](home-model-api-integration.md#取得正式-api-文件)補上正式工作台的整份複製方式。其他服務可用最新端點契約開發，由各自的後端注入專用 bearer，依資料政策選擇共用 HTTPS 或已授權的 HP 私有入口。
+
+
+## 2026-12-12 Spark 專門生成影片
+
+依使用者決定下架 DeepSeek，新的 Notes 本機章節精修移至 4090 的 Qwen4。更新[家用模型 API 接入](home-model-api-integration.md)的模型清單、專屬身分、素材格式入口及合成驗收紀錄。

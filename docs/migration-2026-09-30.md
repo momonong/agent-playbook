@@ -237,3 +237,7 @@ Caveman 固定 `JuliusBrussee/caveman` commit `bad48a0e1df55e05e3f52249afa35ecc1
 ## 2026-12-10 家用模型 API 接入
 
 使用者要求修復 Notes 的家庭模型整合，並讓其他專案沿用同一套家用服務。接入路由納入[服務指南](../guides/service-integration.md#本機模型selfhost-models)及[家用模型 API 接入](home-model-api-integration.md)，涵蓋 4090 與 DGX Spark 的模型、網站試用、後端認證、呼叫與停止條件、合成內容驗收。既有同機執行端與 Quota 契約各自保有原入口。核心指示未修改。
+
+## 2026-12-12 家用模型與 Knowledge Hub 正式驗收
+
+依使用者授權，正式閱讀站的文章追問預設使用 4090 的 Qwen4。讀者已能從合成文章取得回答、點引用定位到原文，並在重新開頁後找回同一筆問答。現役模型、各應用認證方式及正式驗收步驟收錄於[家用模型 API 接入](home-model-api-integration.md)。本次同步更新核心引用的指南版本。

@@ -2,17 +2,23 @@
 
 應用管理資料、提示詞、工具及可見結果。Self-host Models 管理模型執行、容量、派送與影片工作。以下模型及呼叫身分於 2026-12-12 核對。部署或模型異動後，應用須依自己的權限重新查詢。[模型契約](https://github.com/momonong/selfhost-models/blob/98c49ef5022a512bc340c85689697bb20054affe/docs/home-inference.md) · [HP 部署配置](https://github.com/momonong/selfhost-servers/blob/0b7f6bdb50a9461eb13e264a8fdc2a1cd333258f/deploy/selfhost/production/gateway.hp.json)
 
+## 取得正式 API 文件
+
+開啟正式站的「API 文件」，按區塊頂端的 **複製全部 API 文件**。即使所有端點都收合，也能一次複製文字推論、模型清單、建立影片、查詢影片狀態與下載影片的契約及 cURL 範例，連同共用的認證與錯誤處理說明。只需要其中一項時，展開該端點按「複製給 AI 開發工具」。[開啟正式站 API 文件](https://momonong.me/selfhost/#reference)
+
+新服務依下表選擇獲准的共用 API 入口，向維護者取得該服務專用的 bearer 與模型權限。正式文件的 cURL 範例由後端環境變數 `SELFHOST_API_KEY` 讀取金鑰，以 `Authorization: Bearer` 標頭送出。將文件交給開發工具時保留範例中的變數，實際值由該服務的秘密設定注入。
+
 ## 選擇入口
 
 | 使用情境 | 契約 |
 | --- | --- |
-| 自己在瀏覽器試用或比較模型 | 開啟 [Selfhost API](https://momonong.me/selfhost/)，用網站帳號登入。公開的 [API 文件](https://momonong.me/selfhost/#reference) 可逐一複製給開發工具。 |
+| 自己在瀏覽器試用或比較模型 | 開啟 [Selfhost API](https://momonong.me/selfhost/)，用網站帳號登入。 |
 | 服務後端呼叫家用電腦 | 向 Self-host Models 維護者確認資料可以經既有 HTTPS 入口，取得該服務專用 bearer。共用 base URL 為 `https://momonong.me/selfhost/v1`。 |
 | HP 上獲准的服務 | 私有 base URL 為 `http://127.0.0.1:18601/v1`。Notes 和 Knowledge Hub 由執行帳號載入專用憑證。 |
 | 已配置持久推論或影片分析的同機服務 | 使用該 selfhost-models 專用 API，按該部署的位址、憑證與能力使用。[固定版同機接入契約](https://github.com/momonong/selfhost-models/blob/98c49ef5022a512bc340c85689697bb20054affe/docs/client-integration.md)也索引持久工作與影片分析。 |
 | 敏感資料或需要專案政策、路由與配額 | 先核對已授權的私有路徑或 [Quota 專案接入](quota-project-integration.md)。私有 Notes 助理依實際部署核對 `local_only` 與獨立認證。 |
 
-「模型在家裡執行」描述推論所在位置。經公開 HTTPS 送到 Selfhost API 時，Cloudflare 與 HP 位於請求路徑上，應依資料政策選擇能否使用。瀏覽器帳密供人操作。程式的 bearer 由維護者私下配置，由後端的秘密設定注入。各應用使用自己的憑證，並確認允許的模型、資料用途及測試範圍。Bearer 不放在公開前端、URL、聊天、指示詞、Git、範例或日誌。
+「模型在家裡執行」描述推論所在位置。經公開 HTTPS 送到 Selfhost API 時，Cloudflare 與 HP 位於請求路徑上，應依資料政策選擇能否使用。瀏覽器帳密供人操作。以程式接入時，依該服務獲准的模型與資料用途界定測試範圍。Bearer 不放在公開前端、URL、聊天、指示詞、Git、範例或日誌。
 
 ## 選模型與送出請求
 

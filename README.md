@@ -76,7 +76,7 @@ Windows、Linux、macOS 使用同一份文字；**不用改路徑、commit、變
 
 ## 共用 API 服務
 
-使用家中 4090 或 DGX Spark 跑模型時，先看[家用模型 API 接入](docs/home-model-api-integration.md)，按使用情境選擇網站試用、後端 API、同機執行端或已授權的私有路徑。模型、憑證、重試及應用驗收依各入口契約。
+使用家中 4090 或 DGX Spark 跑模型時，先看[家用模型 API 接入](docs/home-model-api-integration.md)，按使用情境選擇網站試用、後端 API、同機執行端或已授權的私有路徑。各服務以自己的後端憑證呼叫獲准的入口。可在[正式站 API 文件](https://momonong.me/selfhost/#reference)按「複製全部 API 文件」取得完整契約與範例。
 
 共用雲端／本地模型 API、配額與供應商路由接入先讀[服務指南](guides/service-integration.md#api-配額與供應商路由api-quota-broker)及[可交給新專案的接入說明](docs/quota-project-integration.md)，再讀其固定 Broker SHA 的完整 SDK／API／維運手冊。新版使用 SDK 2.0、各專案 token 與加密 HTTPS；舊 Gateway 共用 token 的限制分開辨識。完整契約由 Broker 維護，不在 Playbook 複製另一套。
 

@@ -1,31 +1,38 @@
 # 家用模型 API 接入
 
-應用管理資料、提示詞、工具及可見結果。Self-host Models 管理模型執行、容量、派送與影片工作。以下模型及呼叫身分於 2026-12-12 核對。部署或模型異動後，應用須依自己的權限重新查詢。[模型契約](https://github.com/momonong/selfhost-models/blob/98c49ef5022a512bc340c85689697bb20054affe/docs/home-inference.md) · [HP 部署配置](https://github.com/momonong/selfhost-servers/blob/0b7f6bdb50a9461eb13e264a8fdc2a1cd333258f/deploy/selfhost/production/gateway.hp.json)
+應用管理資料、提示詞、工具及可見結果。Self-host Models 管理模型執行、容量、派送與影片工作。以下模型及呼叫身分於 2026-12-12 核對。部署或模型異動後，應用須依自己的權限重新查詢。[模型契約](https://github.com/momonong/selfhost-models/blob/ede7c519f471049b31fe792d14e0fe79e8f9f89d/docs/home-inference.md) · [HP 部署配置](https://github.com/momonong/selfhost-servers/blob/c5a57d14c71a7b6c85f701b5d9f746a3e889ad16/deploy/selfhost/production/gateway.hp.json)
+
+## 取得正式 API 文件
+
+開啟正式站的「API 文件」，按區塊頂端的 **複製全部 API 文件**。即使所有端點都收合，也能一次複製文字推論、模型清單、建立影片、查詢影片狀態與下載影片的契約及 cURL 範例，連同共用的認證與錯誤處理說明。只需要其中一項時，展開該端點按「複製給 AI 開發工具」。[開啟正式站 API 文件](https://momonong.me/selfhost/#reference)
+
+新服務依下表選擇獲准的共用 API 入口，向維護者取得該服務專用的 bearer 與模型權限。正式文件的 cURL 範例由後端環境變數 `SELFHOST_API_KEY` 讀取金鑰，以 `Authorization: Bearer` 標頭送出。將文件交給開發工具時保留範例中的變數，實際值由該服務的秘密設定注入。
 
 ## 選擇入口
 
 | 使用情境 | 契約 |
 | --- | --- |
-| 自己在瀏覽器試用或比較模型 | 開啟 [Selfhost API](https://momonong.me/selfhost/)，用網站帳號登入。公開的 [API 文件](https://momonong.me/selfhost/#reference) 可逐一複製給開發工具。 |
+| 自己在瀏覽器問答或生成影片 | 開啟 [Selfhost API](https://momonong.me/selfhost/)，用網站帳號登入。 |
 | 服務後端呼叫家用電腦 | 向 Self-host Models 維護者確認資料可以經既有 HTTPS 入口，取得該服務專用 bearer。共用 base URL 為 `https://momonong.me/selfhost/v1`。 |
 | HP 上獲准的服務 | 私有 base URL 為 `http://127.0.0.1:18601/v1`。Notes 和 Knowledge Hub 由執行帳號載入專用憑證。 |
 | 已配置持久推論或影片分析的同機服務 | 使用該 selfhost-models 專用 API，按該部署的位址、憑證與能力使用。[固定版同機接入契約](https://github.com/momonong/selfhost-models/blob/98c49ef5022a512bc340c85689697bb20054affe/docs/client-integration.md)也索引持久工作與影片分析。 |
 | 敏感資料或需要專案政策、路由與配額 | 先核對已授權的私有路徑或 [Quota 專案接入](quota-project-integration.md)。私有 Notes 助理依實際部署核對 `local_only` 與獨立認證。 |
 
-「模型在家裡執行」描述推論所在位置。經公開 HTTPS 送到 Selfhost API 時，Cloudflare 與 HP 位於請求路徑上，應依資料政策選擇能否使用。瀏覽器帳密供人操作。程式的 bearer 由維護者私下配置，由後端的秘密設定注入。各應用使用自己的憑證，並確認允許的模型、資料用途及測試範圍。Bearer 不放在公開前端、URL、聊天、指示詞、Git、範例或日誌。
+「模型在家裡執行」描述推論所在位置。經公開 HTTPS 送到 Selfhost API 時，Cloudflare 與 HP 位於請求路徑上，應依資料政策選擇能否使用。瀏覽器帳密供人操作。以程式接入時，依該服務獲准的模型與資料用途界定測試範圍。Bearer 不放在公開前端、URL、聊天、指示詞、Git、範例或日誌。
 
 ## 選模型與送出請求
 
 | 模型 ID | 已有部署紀錄 | 功能 |
 | --- | --- | --- |
 | `qwen4-35b-a3b` | RTX 4090 桌機 | 文字 |
-| `deepseek-v4-flash` | DGX Spark | 文字 |
-| `minimax-h3` | DGX Spark | 依提示產生含音軌的短片 |
+| `minimax-h3` | DGX Spark | 文字、圖片首幀、短片動作或音訊引導的有聲短片 |
 
 1. 選擇上表符合資料政策的 base URL，在其下呼叫 `GET /models`。從應用實際執行的位置送出專用 bearer；回傳的文字模型依 caller 過濾，冷模型也可能列在清單中。
 2. 對同一 base URL 下的 `POST /chat/completions` 送出明確的 `model`、`messages` 及 `max_tokens`。首次用一題合成文字，例如「17 加 25 是多少？」。支援非串流的身分可用短請求核對模型 ID、可見的 `choices[0].message.content` 與 `finish_reason`。
-3. 比較模型時，對同一題分別送出不同的模型 ID，各自保留一個新的 `Idempotency-Key` 和結果。Spark 的 DeepSeek 文字和 H3 影片共用 GPU。H3 完成後再次用 DeepSeek 時要等待載入。4090 的 Qwen4 與 Spark 的文字模型由不同主機執行。
+3. 文字送到 4090 的 Qwen4。Spark 專門執行影片工作，同時間可在桌機問答。每項新工作各自保留一個 `Idempotency-Key`。
 4. 影片依該端點的授權與輸入契約在 base URL 下呼叫 `POST /videos`。接受後保存回傳 ID，使用原憑證查 `GET /videos/{id}`，完成後從同一工作 ID 的 `/content` 取得 MP4。
+
+工作台的「影片生成」可在描述下方選一個 32 MiB 以內的引導素材。圖片作為第一幀，短片取開頭 22 幀（約 0.92 秒），音訊從開頭引導成片聲軌。服務後端使用同一影片端點，以選填的 `guide.kind` 與 `guide.data` 傳送有界的 RGB24 或 PCM。三種模式均已由正式 API 生成兩秒的有聲 MP4，並在輸出驗到首幀色塊、位移和變調。[複製完整欄位與範例](https://momonong.me/selfhost/#reference)
 
 文字請求範例。標頭使用 `Authorization: Bearer` 加上應用專用憑證，並附 `Content-Type: application/json` 和該次的 `Idempotency-Key`。
 
@@ -47,7 +54,7 @@
 | 應用／caller | 後端接法 | 從應用驗收 |
 | --- | --- | --- |
 | Notes 助理／`notes` | HP 私有 base，openai transport、local_only，Qwen4。原生 ID `Qwen/Qwen4-35B-A3B` 在私有路徑受支援。 | 使用正式程式、服務身分與空白暫存日誌，合成對話應回傳可見內容並寫回 ready。 |
-| Notes 章節／`notes-chapters` | HP 私有 base，`deepseek-v4-flash`，保留既有借用及回復流程。 | 由章節程序整理合成對話，核對文字、狀態及借用釋放。 |
+| Notes 章節／`notes-chapters` | HP 私有 base，專屬憑證限定 `qwen4-35b-a3b`，維持 `local_only`。 | 正式章節程序在隔離日誌完成合成摘要並寫回 ready，耗時 2.5 秒。舊的未確認請求保留原 key。 |
 | KaChing PDF 與網頁摘要／`kaching` | 核准的 HTTPS base，`qwen4-35b-a3b`。模型憑證由執行環境注入。 | 兩個工具分別讀取合成 PDF、HTML，核對模型摘要。12/10 已實得 36、42 的對應摘要。 |
 | Knowledge Hub 文章追問／`knowledge-hub` | HP 私有 base。正式服務設定 `KH_ARTICLE_MODEL=qwen4-35b-a3b`，使用專屬 bearer 送出結構化文字串流。 | 從正式文章頁送出一次追問，點引用核對固定版本，重開文章確認同一筆紀錄。實測結果見下節。 |
 | 工作台／`web-portal`；機器整合／`integration` | 前者由登入服務驗證人員身分，後者使用機器 bearer，各依已授權模型和資料用途。 | 以合成輸入確認文字串流；影片以原身分查同一個工作 ID。 |

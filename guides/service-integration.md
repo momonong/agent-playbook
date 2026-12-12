@@ -5,11 +5,12 @@
 ## 本機模型：selfhost-models
 
 - 只有使用者要求本機模型，或專案已決定採用 selfhost-models 時接入；不要因指南存在就替每個專案接模型。
+- 跨主機呼叫家用 GPU、比較不同模型或產生影片，先讀[家用模型 API 接入](../docs/home-model-api-integration.md)。依應用的資料政策選擇家庭共用入口或已授權的私有路徑，從應用實際執行的位置驗證。
 - 應用要經共用 Quota HTTPS 使用本地或雲端模型時，先讀下方 [Quota 入口](#api-配額與供應商路由api-quota-broker)與[共用接入說明](../docs/quota-project-integration.md)；本節是直接整合 selfhost-models 的契約，不以其 worker 憑證取代專案 token。
-- 優先用已指定／登錄位置，否則按 [工程指南](engineering.md) 解析 `<projects-root>/selfhost-models`；先讀 `docs/client-integration.md`。
+- 直接接入同機模型執行端時，優先用已指定／登錄位置，否則按 [工程指南](engineering.md) 解析 `<projects-root>/selfhost-models`；先讀 `docs/client-integration.md`。
 - 本機文件不可讀時，可讀 [遠端接入契約](https://github.com/momonong/selfhost-models/blob/main/docs/client-integration.md)；遠端版本不代表本機部署，仍須核對。
-- 不推測 endpoint、能力、認證或錯誤語義。依契約確認位址與連線方式，再依序核對 `/health/ready`、`/v1/models`，使用實際 model id、backend 與 capabilities；契約與歷史規則衝突時先查證，不直接套用。
-- API key 依契約安全取得；契約仍採既有檔案方式時，從專案根目錄 `.state/api-key` 讀取。不得輸出到原始碼、Git、聊天或日誌。
+- 依所選入口的契約核對位址、認證、就緒與模型清單。同機執行端有 `/health/ready` 和 `/v1/models`；家庭共用入口以已認證的模型清單及有界推論核對。使用實際 model ID 和已宣告的能力。
+- 專用 API key 由維護者依該入口契約私下配置。採既有同機檔案方式時，按服務擁有者指定的實際路徑讀取。不得輸出到原始碼、Git、聊天或日誌。
 - 不能假設開發電腦已部署；找不到服務不自行安裝、啟動或複製部署。依目前 OS、主機、容器／WSL／VM 的網路確認 localhost，不猜跨環境位址。
 - 接入不代表可改共用模型服務；部署、重啟、切 backend、GPU 使用、網路／認證調整及對外開放須核對當次授權及其他工作的影響。不自行開 LAN／公網，也不假設跨容器可連。
 - 超出範圍由原目標對話向使用者確認，不預設跨對話決策鏈。

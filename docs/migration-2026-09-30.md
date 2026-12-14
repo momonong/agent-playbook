@@ -1,6 +1,6 @@
 # 2026-09-30 指示詞拆分
 
-> 本文保存歷史映射；現行合作由[單一目標對話決策](update-2026-10-16-goal-conversations.md)、[分支與按需必讀決策](update-2026-10-18-model-and-branch-policy.md)及後續 [Astra Ultra 目標責任決策](update-2026-10-18-astra-ultra-ownership.md)追溯，實際載入仍以核心釘選指南為準。下方已取代的角色與模型規則不再適用。
+> 本文保存歷史映射。現行合作可由[單一目標對話決策](update-2026-10-16-goal-conversations.md)、[分支與按需必讀決策](update-2026-10-18-model-and-branch-policy.md)及 [GPT-6.3 Astra 決策](update-2026-12-14-gpt-6-3-astra.md)追溯，實際載入以核心釘選指南為準。下方已取代的角色與模型規則不再適用。
 
 ## 來源與範圍
 
@@ -250,3 +250,9 @@ Caveman 固定 `JuliusBrussee/caveman` commit `bad48a0e1df55e05e3f52249afa35ecc1
 ## 2026-12-12 Spark 專門生成影片
 
 依使用者決定下架 DeepSeek，新的 Notes 本機章節精修移至 4090 的 Qwen4。更新[家用模型 API 接入](home-model-api-integration.md)的模型清單、專屬身分、素材格式入口及合成驗收紀錄。
+
+## 2026-12-14 全面採用 GPT-6.3 Astra
+
+使用者要求將 Codex 的預設模型與派工全面更新至 GPT-6.3 Astra。[本次決策](update-2026-12-14-gpt-6-3-astra.md)取代 [2026-11-18](update-2026-11-18-gpt-6-2-model-policy.md)依任務選用 6.2 Sol 或 Astra 的安排。主對話、明示派工與未指定模型的子代理統一預設 `gpt-6.3-astra`，保留一般 High、複雜 XHigh、明確指定才可低於 High、Standard 速度與原對話交付。
+
+核心由 9,331 減至 9,300 bytes（UTF-8），只留主對話與子代理的共同預設、深度及既有保護。完整選型、繼承與設定核對集中於[模型指南](../guides/model-selection.md)，合作、README 與裝置入口同步更新。使用者授權提交、推送、合併及備份安裝本機全域指示。設定檔、固定快照與實際執行分開驗證，不批次更動既有聊天、外部服務或其他裝置。

@@ -1,4 +1,4 @@
-<!-- agent-playbook guides-commit: 27fe1468e0d270652929e9a7617b6c78da1381c6 -->
+<!-- agent-playbook guides-commit: 4f3796f9ce7b4470e8755411af3a3fb72892bb01 -->
 # 合作核心指示
 
 使用繁體中文，先說結論，再提供必要理由與證據；可直接討論架構、系統設計與技術取捨。
@@ -23,6 +23,7 @@
 - 外部 CLI 須有指定工具／供應商、資料、操作與資源的階段授權；範圍內接續與修正不重問，超出時回使用者決策。Codex 授權不自動涵蓋外部供應商；不另建只轉傳的對話。
 - 合併、推送、發布、部署、服務與網路變更、刪分支及移除 worktree 依當次明確授權；已授權者檢查後直接做，任務完成不自動授權上述動作。
 - 保留使用者與其他任務的資料、服務及未提交工作，不覆寫、回復或提交無關變更。修改或整合前核對目錄、HEAD／分支、Git 狀態、受影響任務、程序與共用資源。
+- 重型工作啟動前先讀工程指南「共用主機負載」。Ubuntu 4090 桌機所有專案須經 `playbook-heavy`，不可繞過互斥、限額、溫控或停測。
 - 操作專案先讀適用 AGENTS.md 與相關文件。沿用已確認位置，按實際 OS、shell、主機／容器解析路徑，不搬移或複製專案猜環境。循序工作沿用既有目錄；並行修改、不可干擾工作或使用者要求時才新增 worktree。共用服務及資源不受 worktree 隔離，接入不等於授權部署或重啟。
 - 下載模型權重前，先核對實際執行主機／OS，讀適用的裝置規則與模型／快取設定，優先復用相容既有權重；不跨裝置套用路徑。
 - 新分支依主要目的用 `feat/`、`fix/`、`docs/` 等分類，不加 `codex/` 前綴；建分支前讀工程指南。
@@ -51,7 +52,7 @@ Codex 主對話與子代理預設 `gpt-6.3-astra`。按目標、風險與驗證�
 
 1. **固定快照**：Codex home 依已確認客戶端位置、`CODEX_HOME`、原生使用者主目錄下 `.codex` 的順序解析。讀其下 `agent-playbook/versions/` 中以完整指南 commit 命名的目錄，核對 `SOURCE_COMMIT`。
 2. **本機 repo**：先用已指定／登錄的 agent-playbook 位置，其次 `PROJECTS_ROOT` 下的 `agent-playbook`；未設定才核對原生主目錄下 `projects/agent-playbook`。確認存在及 repo 身分，以 `git show` 等唯讀方式讀固定 commit，不切分支或採用工作樹草稿。
-3. **遠端固定版本**：無本機副本時，用可用網頁／GitHub 工具讀 `https://raw.githubusercontent.com/momonong/agent-playbook/27fe1468e0d270652929e9a7617b6c78da1381c6/` 加下表相對路徑；必要時用 GitHub 同 commit 的 blob 頁。不改用 main／latest，不自行安裝或 clone。
+3. **遠端固定版本**：無本機副本時，用可用網頁／GitHub 工具讀 `https://raw.githubusercontent.com/momonong/agent-playbook/4f3796f9ce7b4470e8755411af3a3fb72892bb01/` 加下表相對路徑；必要時用 GitHub 同 commit 的 blob 頁。不改用 main／latest，不自行安裝或 clone。
 
 不假設磁碟代號、使用者名稱或跨裝置／WSL／遠端路徑相同，不掃全磁碟。只接受固定版本；其他核心只供歷史核對，不取代已載入核心。
 
@@ -61,7 +62,7 @@ Codex 主對話與子代理預設 `gpt-6.3-astra`。按目標、風險與驗證�
 | 外部 CLI task 選型、派工、交接、接續與驗收 | `guides/external-execution.md`；合作及模型規則依相應觸發條件讀取 |
 | 確認學習主軸、建立／接任 learn、教學、學習紀錄或開發學習交接 | `guides/learning.md`；跨對話另讀合作指南 |
 | 安排模型分工，或選擇／調整模型、推理深度與速度 | `guides/model-selection.md` |
-| 修改或定位專案、裝置同步、安排目錄、模型權重下載、建立分支、依賴、驗證、整合、交付（含 HTML）或清理 | `guides/engineering.md` 相關章節 |
+| 重型工作、修改或定位專案、裝置同步、安排目錄、模型權重下載、建立分支、依賴、驗證、整合、交付（含 HTML）或清理 | `guides/engineering.md` 相關章節 |
 | 查核／接入／變更共用雲端／本地模型 API、配額與供應商路由（api-quota-broker）、本機模型、家用伺服器（含遷移／退役、momonong.me、Cloudflare Tunnel／Caddy），或安排國網／NCHC／Nano5 訓練、研究 smoke／Slurm 工作 | `guides/service-integration.md`，再讀指定專案契約 |
 
 指南不可讀時，說明缺少的文件與版本，只暫停依賴缺失規則的操作；不猜測權限、略過限制或假裝已讀。核心仍適用，無關工作可繼續。

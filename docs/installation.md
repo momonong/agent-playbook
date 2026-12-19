@@ -155,3 +155,17 @@ uv run --locked python -m unittest discover -s tests -v
 既有 CI 在 Linux／macOS／Windows、Python 3.11／3.12 跑同組測試，含臨時目的地、CAS、備份、失敗回復、未納管內容、兩台一致及原生路徑保護。只回報實際通過 runner；本機或模擬測試不代表其他平台 Codex App、瀏覽器或人工驗收已完成。
 
 直接貼上模式不需要 Python／uv／Git；離線安裝則須本機物件庫已取得核心、釘選指南及技能來源 commit。淺層 clone 缺歷史時先核對來源，再取得確切版本，不用 HEAD／main 指南取代。指南先提交、核心再釘選；快照內歷史核心不能覆蓋新的外層核心。
+
+## 4090 重型工作工具
+
+本節限指定 Ubuntu RTX 4090 桌機的原生開發帳號。核心安裝器不會順帶安裝執行器或信任鉤子。先讀[共用主機負載](../guides/engineering.md#共用主機負載)，確認裝置、帳號、Codex home、當次安裝授權及來源。桌機須有 Linux cgroup v2 CPU 控制器、使用者 systemd、`/usr/bin/python3` 3.11 以上、Intel coretemp 和各 CPU 的降頻計數。執行器使用本機標準函式庫，無須 sudo、開放網路或常駐服務。
+
+1. 沿用前述乾淨且已合入 `origin/main` 的完整來源 SHA。先檢查兩支程式與測試結果，核對 `git show` 取得的 bytes 及 SHA-256。依上方流程備份安裝核心及指南。執行器與鉤子另採本節步驟，缺任一項就分別回報。
+2. 確認無舊工作執行。將 [host_guard.py](../scripts/host_guard.py) 裝為原生使用者的 `~/.local/bin/playbook-heavy`，模式 0700。將 [heavy_hook.py](../scripts/heavy_hook.py) 放在實際 Codex home 的 `agent-playbook/bin/` 下，以完整來源 SHA 納入檔名。鉤子檔與宣告用 0600。從固定 Git 物件寫入同目錄暫存檔，核對 hash 後才發布。已有不同內容、符號連結、其他管理來源或預覽後異動須停止核對，更新前備份，保留既有設定。
+3. 依[官方 Hooks 說明](https://learn.chatgpt.com/docs/hooks)，在使用者層 `hooks.json` 的 `hooks.PreToolUse` 加一項 `matcher` 為 `^Bash$` 的同步 command hook。命令用 `/usr/bin/python3 -I` 加上本機解析且正確引用的鉤子絕對路徑，timeout 5 秒。先檢查其他宣告，保留原項目，避免重複。此鉤子只讀本次工具輸入，辨識常見直接啟動或 shell 組合，對未受管的重型命令回覆 deny。它不執行或儲存命令，不授予任何工具權限。
+4. 核對目標 bytes、執行權、JSON 及實際命令。使用者須在桌面版「設定 → Hooks」或 CLI 的 `/hooks` 審閱並信任新定義，改版後重新確認。代理不得寫入信任紀錄。未信任、載入失敗、未經該工具路徑、間接或動態啟動都可能無法攔截。既有對話不保證已載入。獨立測試通過與客戶端攔截分別驗證。
+5. 執行 `~/.local/bin/playbook-heavy status`。由兩個不同目錄分別執行有限時的休眠工作與 `run --wait 0 test -- true`，前者占用時後者應回傳 75，釋放後應可成功。核對子程序的 `cpu.max`、退出狀態及無殘留。經授權的原生測試 `python3 -I -B tests/host_guard_live.py` 使用獨立暫存狀態，僅在主機空閒且無其他重型工作時執行。它用合成讀值驗證降額、停止、獨立工作階段回收和監督程序中斷，不以實際過熱做測試。
+
+本機記錄在原生帳號的 `~/.local/state/agent-playbook/heavy/`。鎖在程序退出時由核心釋放，`state.json` 保存最後狀態與事件 ID，`events.jsonl` 僅記專案目錄名、工作類別、scope、時間、溫度、配額、計數與結果等運作資訊，不記命令列及環境。沒有工作時不持續取樣。當監督程序意外消失，先核對原 scope 已清空，保留事件狀態並走人工解除流程。
+
+回復須有相應授權。先停派並確認無執行中工作，再按備份及 hash 回復受影響項目。只移除本次新增的鉤子宣告，保留其他設定與事件證據。回復核心及指南沿用上方程序。工具未就緒時維持停用重型工作。

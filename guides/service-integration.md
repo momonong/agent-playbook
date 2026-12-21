@@ -1,5 +1,7 @@
 # 共用服務與運算資源入口
 
+想知道有哪些自架服務、能做什麼或在哪台主機，先看同版[自架服務一覽](../docs/selfhost-services.md)。清單隨指南快照安裝。查核現況或操作服務時，接著依下列對應章節核對來源。
+
 只在任務涉及下列服務或運算資源時讀取。這份指南保存跨專案的安全界線及文件路由；endpoint、主機清單、SSH、網路、部署設定與操作流程，以各來源 repo 的契約及當次現場核對為準。這些規則不授權連線、部署、提交計算或修改共用服務。
 
 ## 本機模型：selfhost-models
@@ -53,7 +55,7 @@
 
 ## 家用伺服器：selfhost-servers
 
-涉及家用伺服器、HP／ASUS、momonong.me、Cloudflare Tunnel 或 Caddy 時，依[工程路徑規則](engineering.md#路徑與執行環境)定位 `selfhost-servers`；已指定／登錄位置優先。先核對來源為 `momonong/selfhost-servers`、HEAD／分支與 Git 狀態，必要時用 `git worktree list`。位置不等於文件版本；工作樹乾淨或名為 `main` 也不證明文件最新。
+查核或操作家用伺服器（含 HP、CJScope、4090、DGX Spark 與已退役的 ASUS）、momonong.me、Cloudflare Tunnel 或 Caddy 時，依[工程路徑規則](engineering.md#路徑與執行環境)定位 `selfhost-servers`，已指定／登錄位置優先。先核對來源為 `momonong/selfhost-servers`、HEAD／分支與 Git 狀態，必要時用 `git worktree list`。位置不等於文件版本；工作樹乾淨或名為 `main` 也不證明文件最新。
 
 - 任務已指定固定契約／commit 時沿用；未指定時，向可信遠端核對預設分支及最新已合併的完整 SHA，不將本機追蹤 ref 當成最新證據。在當次權限內可讀遠端 ref、取得必要 Git 物件；缺少網路、物件或必要全文時，標明最後可查證版本與缺項，不宣稱最新，只暫停相依操作。
 - 記錄所選完整 SHA、來源與查閱日期，同一階段固定使用；從該 SHA 先讀完整 `AGENTS.md`、`README.md`，再依任務讀 `docs/infrastructure.md`、`docs/operations.md`、`config/Caddyfile` 及相關日期化紀錄，相對引用也按同版解析。優先用 `git show`，不必切工作樹；確需另一工作樹時，只用 Git 列出的既有可用同 repo 工作樹讀同一 SHA，不自建副本或按資料夾名稱／時間挑選。無本機副本時，可用 GitHub 唯讀工具確認 repo／ref 後讀固定 SHA 的完整文件及引用。

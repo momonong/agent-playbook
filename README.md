@@ -23,6 +23,7 @@ Windows、Linux、macOS 使用同一份文字；**不用改路徑、commit、變
 | [guides/model-selection.md](guides/model-selection.md) | GPT-6.3 Astra 主對話與子代理預設、High／XHigh 選擇及設定界線 |
 | [guides/engineering.md](guides/engineering.md) | 工程決策、路徑、Git、Python、驗證、HTML 可讀交付與清理 |
 | [guides/service-integration.md](guides/service-integration.md) | 本機模型、API Quota Broker、私人 HTML 預覽、國網訓練與家用伺服器的入口及跨專案限制 |
+| [自架服務一覽](docs/selfhost-services.md) | 按用途找網站、主機與核心功能，區分入口、運算分工和已停用項目 |
 | [docs/quota-project-integration.md](docs/quota-project-integration.md) | 可交給新專案的 SDK 2.0 接入說明、token 申請、本地／雲端政策及固定版完整手冊索引 |
 | [docs/migration-2026-09-30.md](docs/migration-2026-09-30.md) | 原規則映射、已確認變更與驗證方式 |
 | [docs/update-2026-10-18-model-and-branch-policy.md](docs/update-2026-10-18-model-and-branch-policy.md) | 模型分工、分支分類、短核心與按需必讀的決策及發布界線 |

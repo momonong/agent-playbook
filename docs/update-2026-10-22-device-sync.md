@@ -7,7 +7,7 @@
 | 需求 | 主要落點 |
 |---|---|
 | 新機與更新共用一套來源，保留原核心安裝介面 | `scripts/install.py`；[安裝文件](installation.md) 的固定完整 commit、preview → apply → check；`--with-skills` 明確選入 |
-| 五份共用個人技能完整登錄，不再只裝單台 | [skills/manifest.json](../skills/manifest.json)、`skills/packages/`、[來源與授權](../skills/README.md) |
+| 五份共用個人技能完整登錄，不再只裝單台 | `skills/manifest.json`、`skills/packages/`、[來源與授權](../skills/README.md) |
 | 不覆蓋其他設定／技能／dirty worktree | 固定 Git blobs、逐檔 hash、來源乾淨檢查、位置歧義拒絕、雙 CAS、receipt、備份及失敗處理 |
 | 每台有唯一承接對話與可重用開場 | [裝置同步契約](device-sync.md)；[合作指南](../guides/collaboration.md#裝置的環境同步對話) 只留必要規則與路由 |
 | 新技能及核心更新在已授權交付內接續本機同步 | [工程指南](../guides/engineering.md#跨裝置環境與技能同步)，不每次用技能詢問同步 |

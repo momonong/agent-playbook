@@ -192,6 +192,9 @@ class InstallTests(unittest.TestCase):
             return subprocess.check_output(['git', '-C', str(repo), *args], stderr=subprocess.STDOUT)
         git('init')
         git('config', 'core.autocrlf', 'false')
+        # Usage guidance belongs to the pinned Markdown snapshot, even without --with-skills.
+        usage = 'skills/CONTEXT.md'
+        self.data[usage] = (Path(__file__).resolve().parents[1] / usage).read_bytes()
         for name, data in self.data.items():
             path = repo / name
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -199,6 +202,10 @@ class InstallTests(unittest.TestCase):
         (repo / 'scripts').mkdir()
         (repo / 'scripts/install.py').write_bytes((Path(__file__).resolve().parents[1] / 'scripts/install.py').read_bytes())
         (repo / 'extra.py').write_text('# excluded from document snapshot\n')
+        (repo / 'skills/manifest.json').write_bytes(b'{}')
+        package = repo / 'skills/packages/example/SKILL.md'
+        package.parent.mkdir(parents=True)
+        package.write_bytes(b'# Not a guide\n')
         git('add', '.')
         git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', 'commit', '-m', 'fixture')
         commit = git('rev-parse', 'HEAD').decode().strip()
@@ -206,7 +213,8 @@ class InstallTests(unittest.TestCase):
         pinned = commit
         self.data['instructions/codex.md'] = self.data['instructions/codex.md'].replace(SHA.encode(), pinned.encode())
         (repo / 'instructions/codex.md').write_bytes(self.data['instructions/codex.md'])
-        git('add', 'instructions/codex.md')
+        (repo / usage).write_bytes(b'# Unpinned changes\n')
+        git('add', 'instructions/codex.md', usage)
         git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', 'commit', '-m', 'pin earlier guides')
         commit = git('rev-parse', 'HEAD').decode().strip()
         git('update-ref', 'refs/remotes/origin/main', commit)
@@ -221,6 +229,10 @@ class InstallTests(unittest.TestCase):
         self.assertTrue(applied['verified'])
         self.assertEqual(applied['source_commit'], commit)
         self.assertEqual(applied['guides_commit'], pinned)
+        snapshot = self.home / 'agent-playbook/versions' / pinned
+        self.assertEqual((snapshot / usage).read_bytes(), self.data[usage])
+        self.assertFalse((snapshot / 'skills/manifest.json').exists())
+        self.assertFalse((snapshot / 'skills/packages').exists())
         self.assertEqual((self.home / 'AGENTS.md').read_bytes(), self.data['instructions/codex.md'])
         (repo / 'extra.py').write_text('# changed\n')
         with self.assertRaises(ValueError):

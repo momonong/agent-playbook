@@ -78,7 +78,7 @@ uv run --locked python scripts/install.py --commit $playbookCommit --with-skills
 
 ## 技能來源與能力界線
 
-[skills/manifest.json](../skills/manifest.json) 固定七包來源 commit、適配狀態、每檔 SHA-256、授權及必需依賴，內容位於 `skills/packages/`；套用只讀指定 Git commit，不信任工作樹草稿，也不抓上游 latest。套件完整性與授權說明見[技能清單](../skills/README.md)。新增可共用技能的已授權安裝任務，須把來源、版本、授權、依賴、快照與 manifest 一起交付；只做本機實驗時明示不納管。
+`skills/manifest.json` 固定七包來源 commit、適配狀態、每檔 SHA-256、授權及必需依賴，內容位於 `skills/packages/`；套用只讀指定 Git commit，不信任工作樹草稿，也不抓上游 latest。套件完整性與授權說明見[技能清單](../skills/README.md)。新增可共用技能的已授權安裝任務，須把來源、版本、授權、依賴、快照與 manifest 一起交付；只做本機實驗時明示不納管。
 
 六項學術技能的本機獨立安裝另見[學術技能文件](academic-research-skills.md)，尚未納入上述 manifest；本安裝器不安裝、更新或核驗它們。其獨立 manifest／receipt 不能當成安裝器受管狀態，`--with-skills --check` 也不證明六包完整性、客戶端發現或功能。未來共用納管仍須完成相應交付，不放寬現有 `100644`、完整樹、CAS 或衝突檢查。
 
@@ -161,7 +161,7 @@ uv run --locked python -m unittest discover -s tests -v
 本節限指定 Ubuntu RTX 4090 桌機的原生開發帳號。核心安裝器不會順帶安裝執行器或信任鉤子。先讀[共用主機負載](../guides/engineering.md#共用主機負載)，確認裝置、帳號、Codex home、當次安裝授權及來源。桌機須有 Linux cgroup v2 CPU 控制器、使用者 systemd、`/usr/bin/python3` 3.11 以上、Intel coretemp 和各 CPU 的降頻計數。執行器使用本機標準函式庫，無須 sudo、開放網路或常駐服務。
 
 1. 沿用前述乾淨且已合入 `origin/main` 的完整來源 SHA。先檢查兩支程式與測試結果，核對 `git show` 取得的 bytes 及 SHA-256。依上方流程備份安裝核心及指南。執行器與鉤子另採本節步驟，缺任一項就分別回報。
-2. 確認無舊工作執行。將 [host_guard.py](../scripts/host_guard.py) 裝為原生使用者的 `~/.local/bin/playbook-heavy`，模式 0700。將 [heavy_hook.py](../scripts/heavy_hook.py) 放在實際 Codex home 的 `agent-playbook/bin/` 下，以完整來源 SHA 納入檔名。鉤子檔與宣告用 0600。從固定 Git 物件寫入同目錄暫存檔，核對 hash 後才發布。已有不同內容、符號連結、其他管理來源或預覽後異動須停止核對，更新前備份，保留既有設定。
+2. 確認無舊工作執行。將 repo 的 `scripts/host_guard.py` 裝為原生使用者的 `~/.local/bin/playbook-heavy`，模式 0700。將 repo 的 `scripts/heavy_hook.py` 放在實際 Codex home 的 `agent-playbook/bin/` 下，以完整來源 SHA 納入檔名。鉤子檔與宣告用 0600。從固定 Git 物件寫入同目錄暫存檔，核對 hash 後才發布。已有不同內容、符號連結、其他管理來源或預覽後異動須停止核對，更新前備份，保留既有設定。
 3. 依[官方 Hooks 說明](https://learn.chatgpt.com/docs/hooks)，在使用者層 `hooks.json` 的 `hooks.PreToolUse` 加一項 `matcher` 為 `^Bash$` 的同步 command hook。命令用 `/usr/bin/python3 -I` 加上本機解析且正確引用的鉤子絕對路徑，timeout 5 秒。先檢查其他宣告，保留原項目，避免重複。此鉤子只讀本次工具輸入，辨識常見直接啟動或 shell 組合，對未受管的重型命令回覆 deny。它不執行或儲存命令，不授予任何工具權限。
 4. 核對目標 bytes、執行權、JSON 及實際命令。使用者須在桌面版「設定 → Hooks」或 CLI 的 `/hooks` 審閱並信任新定義，改版後重新確認。代理不得寫入信任紀錄。未信任、載入失敗、未經該工具路徑、間接或動態啟動都可能無法攔截。既有對話不保證已載入。獨立測試通過與客戶端攔截分別驗證。
 5. 執行 `~/.local/bin/playbook-heavy status`。由兩個不同目錄分別執行有限時的休眠工作與 `run --wait 0 test -- true`，前者占用時後者應回傳 75，釋放後應可成功。核對子程序的 `cpu.max`、退出狀態及無殘留。經授權的原生測試 `python3 -I -B tests/host_guard_live.py` 使用獨立暫存狀態，僅在主機空閒且無其他重型工作時執行。它用合成讀值驗證降額、停止、獨立工作階段回收和監督程序中斷，不以實際過熱做測試。

@@ -1,5 +1,9 @@
 # 共用個人技能快照
 
+要完成任務，先看[依交付物選用技能](CONTEXT.md)，再讀客戶端提供的實際入口。以下只供查來源、驗證與同步。
+
+在 repo 核對技能原文時，用 `skills/manifest.json` 的 `path` 加上 `/SKILL.md`，例如 `skills/packages/grilling/SKILL.md`。安裝後的指南快照只收錄本目錄的說明文件，沒有 JSON、套件或插件。查受管原文要用安裝來源 commit，不能用工作樹或核心的指南版本推定裝置已裝哪一版。
+
 這裡保存七份已確認的可重用技能；`manifest.json` 是安裝器的唯一技能清單，`packages/` 是固定內容。安裝命令及衝突處理只在[跨裝置安裝文件](../docs/installation.md)維護。不含私人履歷、設定、憑證、聊天、快取或技能歷史；內建／插件技能由各客戶端核對，不 vendor。
 
 另有六項固定上游來源的學術技能完成本機獨立安裝，尚未加入此 manifest 或 `packages/`；可分享來源、用途、授權與驗證界線見[學術技能文件](../docs/academic-research-skills.md)。本目錄仍為七包、138 檔，共用安裝器不會同步那六包。
@@ -55,6 +59,6 @@ HTML 基本功能需要 Node 20+；影片另外需要 Node 22+ 與 Chrome／Chro
 
 `ui-ux-pro-max` 的查詢與設計系統程式只用 Python 標準函式庫、本地 CSV／JSON，不需 pip、API key 或網路；完整隨包程式的靜態下限為 Python 3.9（`validate_data.py` 使用 `str.removesuffix`），共用安裝器仍要求 Python 3.11+。這不是原生 Python 3.9 驗證。隨包測試是完整來源快照，其中部分依賴上游 repo 根目錄的維護腳本，不能把技能目錄當成可獨立執行全部上游測試的專案。純查詢使用 `python -B` 與實際技能絕對路徑，詳見[跨平台呼叫範例](../docs/installation.md#ui-ux-pro-max-的本機查詢)；不產生技能目錄內的 bytecode 快取。
 
-`ui-ux-pro-max` 與 `design-taste-frontend` 可互補：前者提供可查詢的 UI／UX、無障礙與技術棧建議，後者提供視覺方向及瀏覽器檢視。兩者均沿用專案既有、已確認的設計決策，按當次需求取用；納管不新增全域風格優先序，也不要求每次把兩套流程全部重跑。
+設計技能依[交付物與缺口](CONTEXT.md#依任務選讀)搭配。納管不新增全域風格優先序。
 
 上游 HTML 可能做更新檢查，影片旁白的 auto 模式可能使用已存在的外部供應商憑證；安裝／check 不執行這些功能，也不授權外部呼叫或讀取其秘密。插件、瀏覽器、客戶端發現、影片及素材網路須依實際場景另核對。本次 vendor 與檔案測試不代表原生 Windows／macOS Codex App 或技能工作流已測，也不代表人工接受。

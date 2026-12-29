@@ -10,6 +10,8 @@
 - 本次授權：整理詳細規則、精簡 Codex 指示、版本控制與推送，最後更新 Codex 指示。PR 合併與清理需依另行明確授權，不能把本記錄當成授權擴張。
 - 歷史檔僅供比對。現行規則由核心及四份 guides 組成，不能因讀歷史檔而恢復已取代的預設。
 
+早期決策可追溯至[模型與裝置](update-2026-10-02.md)、[對話命名](update-2026-10-03.md)、[階段回報](update-2026-10-04.md)、[國網訓練](update-2026-10-05.md)、[學習主軸](update-2026-10-09.md)及[外部 CLI](update-2026-10-10.md)。它們只記錄當時的選擇。
+
 ## 已確認的行為變更
 
 使用者於本次對話確認：「採用這兩項調整，其餘授權與角色限制保留」。對應問題為：
@@ -278,3 +280,29 @@ Ubuntu 4090 桌機出現 CPU 過熱降頻後，使用者確認先完成兩項 P0
 依 `momonong/selfhost-servers` 已合併版本 `dcb855f99f6ac168c287c37bd97e997670dcfdd6` 的 `docs/service-subdomains-2026-12-13.md`、`config/service-subdomains.caddy` 和 `config/selfhost-inference.caddy` 核對映射。另比對當日公開目錄與匿名回應。[家用模型](home-model-api-integration.md)保留 API 前綴，[Quota](quota-project-integration.md)依可信 profile 選用 API 位址，[私人預覽](../guides/service-integration.md#私人-html-預覽html-preview)分開交付連結與固定客戶端的上傳位址。未變更服務、登入或網路設定。
 
 核心從 9,472 精簡至 9,469 bytes（UTF-8），將查詢網址納入既有服務清單入口，更新固定指南版本。網址及程式相容條件留在清單、接入文件和服務指南。
+
+## 2026-12-29 依任務選用技能
+
+使用者於 12 月 26 日要求以 ICM 整理 Playbook，12 月 29 日確認保留子網域修正，合併並同步兩台裝置。依 [ICM Architect 的既有工作區重構方法](https://github.com/RinDig/icm-architect/blob/main/SKILL.md)及其[結構](https://github.com/RinDig/icm-architect/blob/main/references/core.md)、[形式](https://github.com/RinDig/icm-architect/blob/main/references/forms.md)說明走讀原文。未安裝該技能。此處按任務查閱規則，沒有固定的生產順序，保留原路徑與標題，不搬檔或建立編號流程。
+
+- [README](../README.md) 從 16,665 精簡至 6,888 bytes，按任務分流。[維護入口](../AGENTS.md)從 2,765 精簡至 2,692 bytes。歷史決策由本頁追溯。
+- [核心](../instructions/codex.md)從 9,469 精簡至 8,925 bytes（UTF-8）。提前列出適用文件，合併重複的協作與驗證說明。保留可獨立使用的授權、保護、交付及固定版本定位。模型、資源限制、六份指南及安裝介面不變。
+- [選用頁](../skills/CONTEXT.md)負責輸入、取捨、組合與驗收。[技能 README](../skills/README.md)只引路及說明來源與依賴。分發清單仍以 repo 的 `skills/manifest.json` 為準，執行細節回到客戶端提供的 `SKILL.md`。JSON 與 Python 不在指南快照，七處相對連結改指同版說明或標明 repo 路徑。
+
+### 同題走讀
+
+最初以 `a3e8615` 與 12 月 26 日的草稿各自從核心起步，每題再讀至多兩份 Playbook 文件，觀察能否找到下一步。實際工作仍要讀齊適用指南與技能原文。
+
+| 相同請求 | 原入口走讀 | 新入口應找到的動作及界線 |
+|---|---|---|
+| 兩句純文字解釋 HTTP redirect、只修資料庫索引、指定 learn 記筆記 | 分別止於核心、工程、學習 | 維持原路，不強加技能或擴張任務 |
+| 做公開展示首頁、只評審後台篩選與焦點 | 走到安裝需求，未給選法 | 分別找展示頁流程、局部互動查詢。評審不改檔，公開用途不授權發布 |
+| 一頁手機可讀的 HTML，不上傳 | 有交付限制，缺製作用法 | 找 HTML 技能及工程驗收。無可讀通道就說明，不上傳 |
+| 用 Superpowers 只討論、要求 grill-me 但只列 grilling | 前者缺入口，後者已有轉接 | 前者只釐清取捨，後者沿用合作指南，不重複訪談 |
+| 既有履歷與職缺說明做 PDF、點名未列出的 MotionSites | 缺組合與缺件處理 | 先核對內容再驗排版。候選技能查證後才能宣稱可用，不自動安裝 |
+
+這是導覽測試，未量測模型採用率、時間或費用。核心與技能名稱能出現在輸入中，不代表已讀選用頁、執行技能或重載既有對話。
+
+### 版本銜接
+
+草稿經技能 README 轉入選用頁。整合版從核心直達 `skills/CONTEXT.md`，可以接著讀適用的工程或合作指南。選用頁隨固定的 Markdown 快照安裝，七包技能及 manifest 未變更。保留子網域版的服務清單、網址查詢入口及各 API 契約，核對時分別比對選用頁、服務清單與核心引用的指南版本。

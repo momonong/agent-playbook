@@ -20,7 +20,7 @@
 
 ## 技能入口與驗證界線
 
-`local-model-storage` 維持這台筆電的本機個人技能，供全域核心的下載前檢查及相關任務讀取；未加入[七包共用 manifest](../skills/manifest.json)。clone／pull 本 repo 或執行 `scripts/install.py` 都不會安裝這個技能，也不會設定 HF 環境變數。其他裝置不因取得本文就完成安裝或取得相同路徑。
+`local-model-storage` 維持這台筆電的本機個人技能，供全域核心的下載前檢查及相關任務讀取；未加入[共用 manifest](../skills/README.md#manifest-契約)。clone／pull 本 repo 或執行 `scripts/install.py` 都不會安裝這個技能，也不會設定 HF 環境變數。其他裝置不因取得本文就完成安裝或取得相同路徑。
 
 2026-10-30 的狀態分開記錄如下：
 

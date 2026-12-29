@@ -1,6 +1,6 @@
 # 共用服務與運算資源入口
 
-想知道有哪些自架服務、能做什麼或在哪台主機，先看同版[自架服務一覽](../docs/selfhost-services.md)。清單隨指南快照安裝。查核現況或操作服務時，接著依下列對應章節核對來源。
+查詢自架服務的網站、用途或主機，先看同版[自架服務一覽](../docs/selfhost-services.md)。清單隨指南快照安裝。查核現況或操作服務時，接著依下列對應章節核對來源。
 
 只在任務涉及下列服務或運算資源時讀取。這份指南保存跨專案的安全界線及文件路由；endpoint、主機清單、SSH、網路、部署設定與操作流程，以各來源 repo 的契約及當次現場核對為準。這些規則不授權連線、部署、提交計算或修改共用服務。
 
@@ -34,10 +34,11 @@
 
 - 只處理本次已獲授權產生並作私人預覽交付的一個明確 HTML 成品；不掃描 repo、歷史文件或聊天，不批次上傳其他私人資料。原授權已涵蓋本次標準交付，且既有客戶端與通道已配置可用時直接完成，不逐份重問；普通生成 HTML 的要求不等於永久或無範圍的上傳授權。
 - 先讀[固定接入契約](https://github.com/momonong/html-preview/blob/13d83daac04b7a47a6c2ed1046242f89d51373f9/docs/client-integration.md)全文；本次正式引用來源為 `momonong/html-preview` commit `13d83daac04b7a47a6c2ed1046242f89d51373f9`。有已指定／登錄的本機 repo 時，可用 `git show` 讀同一 SHA 的 `docs/client-integration.md`，不採工作樹草稿或 main 取代；缺少必要契約或執行端客戶端不相容時回報，不自行 clone、安裝或切換來源。後續更新契約須核對差異並記錄所用版本；playbook 的 `guides-commit` 不固定外部 repo。
-- 正式入口為 `https://momonong.me/html-preview`，日常上傳／operation 查詢使用既有 HTTPS 客戶端及私人設定，不需要 SSH、重新部署、改 Caddy 或 sudo。credential 依契約從私人設定檔安全讀取，不進參數、URL、前端、指示詞、聊天或日誌；uploader token 只可上傳及查原 operation，瀏覽器預覽／下載另用獨立密碼，不以 uploader 權限讀取或刪除內容。共用主機或部署變更仍依下方伺服器章節及當次授權。
+- **瀏覽與交付**使用 [HTML Preview](https://html-preview.momonong.me/)。成功後以客戶端驗證過的有效收據中的 `document_id` 組成 `https://html-preview.momonong.me/p/<document_id>`，核對該連結與期限後交付。不要用 operation ID 代替文件 ID，也不改寫原收據。
+- **上傳及查詢 operation** 沿用固定版客戶端要求的 `https://momonong.me/html-preview` 和私人設定。客戶端拒絕轉址，並用原 base URL 識別收據，不得換成瀏覽器入口。不需要 SSH、重新部署、改 Caddy 或 sudo。credential 依契約從私人設定檔安全讀取，不進參數、URL、前端、指示詞、聊天或日誌；uploader token 只可上傳及查原 operation，瀏覽器預覽／下載另用獨立密碼，不以 uploader 權限讀取或刪除內容。共用主機或部署變更仍依下方伺服器章節及當次授權。
 - 保留本機原稿與 operation 收據；未知結果先查原 operation，只在契約明確確認未知 key 時用同一 key 重試。不能刪收據、改 UUID、換入口或掃檔重傳來規避未知結果；額外新文件不冒充重試。容量或上傳失敗時保留原稿及收據，回報實際狀態，不刪其他未到期文件騰額。
 - 初始期限為成功上傳後七天；使用者按提前到期按鈕後為 `min(current_expiry, server_now + 300s)`，重按不延長。到期讀取立即拒絕、服務端持久化計時及清理只移除線上副本，不刪本機原稿，不依賴 Codex Goal 或排程。限制與錯誤語義由服務契約維護，不在本指南複製命令或部署設定。
-- 先取得網址與到期時間，再按[工程指南](engineering.md#html-交付)核對瀏覽器渲染及必要互動，交付連結、期限與原稿位置；上傳成功不等於使用者裝置可達或人工接受。獨立 HTML 受 opaque sandbox 與 CSP 限制，不為外部資源、儲存或其他相容性放寬隔離；同源其他 app 的安全性仍須信任，Cookie Path 不是同源 XSS 邊界。完整限制與當次部署證據依固定契約的同版本 README／安全文件核對，歷史驗收不取代新版本或裝置的實測。
+- 先取得網址與到期時間，再按[工程指南](engineering.md#html-交付)核對瀏覽器渲染及必要互動，交付連結、期限與原稿位置；上傳成功不等於使用者裝置可達或人工接受。獨立 HTML 受 opaque sandbox 與 CSP 限制，不為外部資源、儲存或其他相容性放寬隔離；沿用舊同源入口時仍須信任同源的其他應用，Cookie Path 不是同源 XSS 邊界。完整限制與當次部署證據依固定契約的同版本 README／安全文件核對，歷史驗收不取代新版本或裝置的實測。
 
 ## 國網訓練：selfhost-models
 
@@ -77,7 +78,8 @@
 
 - Ubuntu 4090 桌機、HP、ASUS 與其他主機是不同環境；操作前核對主機、使用者、cwd，SSH 用文件中已核對的別名。localhost、port 與路徑依執行環境解析。
 - 新增服務前核對目標資源、程序、port、資料、啟動方式與可達性；沿用現有入口，不重建 Tunnel、加裝另一套代理或占用既有 port。
-- 子路徑必須核對 base URL、靜態資源、API、redirect、Cookie 與相關 WebSocket。不支援時提出子網域方案，未授權不改已確認公開 URL。
+- 服務網站以[已核對的子網域](../docs/selfhost-services.md)為準，根網域保留共用首頁。新增網站優先規劃獨立子網域，先按 `selfhost-servers` 的 `docs/operations.md` 查現役映射，未授權不改公開 URL。
+- 分別核對公開網址、內部掛載前綴、靜態資源、API、轉址、Origin、Cookie 及 WebSocket。瀏覽器導覽的轉址不保證適用於 SDK、webhook 或上傳器。保留契約要求的主機與路徑。
 - 公開服務、應用登入與私人管理介面分別依需求設定；不為單一服務限制整個共用網域，或解除既有保護。
 - 分別核對瀏覽器→Cloudflare、Tunnel→入口、入口→後端的連線與加密；外部 HTTPS 不證明跨主機內網已加密。
 - 改共用設定前比對 repo 與現場，保留可回復版本，核對其他服務及同時編輯；只改本專案必要部分，保留首頁與其他路由，不覆寫別人的成果。

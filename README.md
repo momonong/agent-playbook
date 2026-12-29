@@ -23,7 +23,7 @@ Windows、Linux、macOS 使用同一份文字；**不用改路徑、commit、變
 | [guides/model-selection.md](guides/model-selection.md) | GPT-6.3 Astra 主對話與子代理預設、High／XHigh 選擇及設定界線 |
 | [guides/engineering.md](guides/engineering.md) | 工程決策、路徑、Git、Python、驗證、HTML 可讀交付與清理 |
 | [guides/service-integration.md](guides/service-integration.md) | 本機模型、API Quota Broker、私人 HTML 預覽、國網訓練與家用伺服器的入口及跨專案限制 |
-| [自架服務一覽](docs/selfhost-services.md) | 按用途找網站、主機與核心功能，區分入口、運算分工和已停用項目 |
+| [自架服務一覽](docs/selfhost-services.md) | 按用途找服務子網域、主機與核心功能，區分運算分工和已停用項目 |
 | [docs/quota-project-integration.md](docs/quota-project-integration.md) | 可交給新專案的 SDK 2.0 接入說明、token 申請、本地／雲端政策及固定版完整手冊索引 |
 | [docs/migration-2026-09-30.md](docs/migration-2026-09-30.md) | 原規則映射、已確認變更與驗證方式 |
 | [docs/update-2026-10-18-model-and-branch-policy.md](docs/update-2026-10-18-model-and-branch-policy.md) | 模型分工、分支分類、短核心與按需必讀的決策及發布界線 |
@@ -82,7 +82,9 @@ Codex 主對話與子代理預設使用 **GPT-6.3 Astra**（`gpt-6.3-astra`）�
 
 ## 共用 API 服務
 
-使用家中 4090 或 DGX Spark 跑模型時，先看[家用模型 API 接入](docs/home-model-api-integration.md)，按使用情境選擇網站試用、後端 API、同機執行端或已授權的私有路徑。各服務以自己的後端憑證呼叫獲准的入口。可在[正式站 API 文件](https://momonong.me/selfhost/#reference)按「複製全部 API 文件」取得完整契約與範例。
+開啟或分享網站請用[自架服務一覽](docs/selfhost-services.md)中的子網域。程式接入另查各服務的 API 路徑和認證要求。
+
+使用家中 4090 或 DGX Spark 跑模型時，先看[家用模型 API 接入](docs/home-model-api-integration.md)，按使用情境選擇網站試用、後端 API、同機執行端或已授權的私有路徑。各服務以自己的後端憑證呼叫獲准的入口。可在[正式站 API 文件](https://selfhost.momonong.me/#reference)按「複製全部 API 文件」取得完整契約與範例。
 
 共用雲端／本地模型 API、配額與供應商路由接入先讀[服務指南](guides/service-integration.md#api-配額與供應商路由api-quota-broker)及[可交給新專案的接入說明](docs/quota-project-integration.md)，再讀其固定 Broker SHA 的完整 SDK／API／維運手冊。新版使用 SDK 2.0、各專案 token 與加密 HTTPS；舊 Gateway 共用 token 的限制分開辨識。完整契約由 Broker 維護，不在 Playbook 複製另一套。
 

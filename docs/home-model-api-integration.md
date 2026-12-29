@@ -4,16 +4,18 @@
 
 ## 取得正式 API 文件
 
-開啟正式站的「API 文件」，按區塊頂端的 **複製全部 API 文件**。即使所有端點都收合，也能一次複製文字推論、模型清單、建立影片、查詢影片狀態與下載影片的契約及 cURL 範例，連同共用的認證與錯誤處理說明。只需要其中一項時，展開該端點按「複製給 AI 開發工具」。[開啟正式站 API 文件](https://momonong.me/selfhost/#reference)
+開啟正式站的「API 文件」，按區塊頂端的 **複製全部 API 文件**。即使所有端點都收合，也能一次複製文字推論、模型清單、建立影片、查詢影片狀態與下載影片的契約及 cURL 範例，連同共用的認證與錯誤處理說明。只需要其中一項時，展開該端點按「複製給 AI 開發工具」。[開啟正式站 API 文件](https://selfhost.momonong.me/#reference)
 
 新服務依下表選擇獲准的共用 API 入口，向維護者取得該服務專用的 bearer 與模型權限。正式文件的 cURL 範例由後端環境變數 `SELFHOST_API_KEY` 讀取金鑰，以 `Authorization: Bearer` 標頭送出。將文件交給開發工具時保留範例中的變數，實際值由該服務的秘密設定注入。
 
 ## 選擇入口
 
+網頁從子網域首頁進入，公開 API 保留 `/selfhost/v1`。若複製的 cURL 範例仍用根網域，新接入按下表核對主機和完整前綴，例如 `GET https://selfhost.momonong.me/selfhost/v1/models`。已綁定入口的工具及未結案工作沿用原契約，不換站重送。
+
 | 使用情境 | 契約 |
 | --- | --- |
-| 自己在瀏覽器問答或生成影片 | 開啟 [Selfhost API](https://momonong.me/selfhost/)，用網站帳號登入。 |
-| 服務後端呼叫家用電腦 | 向 Self-host Models 維護者確認資料可以經既有 HTTPS 入口，取得該服務專用 bearer。共用 base URL 為 `https://momonong.me/selfhost/v1`。 |
+| 自己在瀏覽器問答或生成影片 | 開啟 [Selfhost API](https://selfhost.momonong.me/)，用網站帳號登入。 |
+| 服務後端呼叫家用電腦 | 向 Self-host Models 維護者確認資料可以經既有 HTTPS 入口，取得該服務專用 bearer。共用 base URL 為 `https://selfhost.momonong.me/selfhost/v1`。 |
 | HP 上獲准的服務 | 私有 base URL 為 `http://127.0.0.1:18601/v1`。Notes 和 Knowledge Hub 由執行帳號載入專用憑證。 |
 | 已配置持久推論或影片分析的同機服務 | 使用該 selfhost-models 專用 API，按該部署的位址、憑證與能力使用。[固定版同機接入契約](https://github.com/momonong/selfhost-models/blob/98c49ef5022a512bc340c85689697bb20054affe/docs/client-integration.md)也索引持久工作與影片分析。 |
 | 敏感資料或需要專案政策、路由與配額 | 先核對已授權的私有路徑或 [Quota 專案接入](quota-project-integration.md)。私有 Notes 助理依實際部署核對 `local_only` 與獨立認證。 |
@@ -32,7 +34,7 @@
 3. 文字送到 4090 的 Qwen4。Spark 專門執行影片工作，同時間可在桌機問答。每項新工作各自保留一個 `Idempotency-Key`。
 4. 影片依該端點的授權與輸入契約在 base URL 下呼叫 `POST /videos`。接受後保存回傳 ID，使用原憑證查 `GET /videos/{id}`，完成後從同一工作 ID 的 `/content` 取得 MP4。
 
-工作台的「影片生成」可在描述下方選一個 32 MiB 以內的引導素材。圖片作為第一幀，短片取開頭 22 幀（約 0.92 秒），音訊從開頭引導成片聲軌。服務後端使用同一影片端點，以選填的 `guide.kind` 與 `guide.data` 傳送有界的 RGB24 或 PCM。三種模式均已由正式 API 生成兩秒的有聲 MP4，並在輸出驗到首幀色塊、位移和變調。[複製完整欄位與範例](https://momonong.me/selfhost/#reference)
+工作台的「影片生成」可在描述下方選一個 32 MiB 以內的引導素材。圖片作為第一幀，短片取開頭 22 幀（約 0.92 秒），音訊從開頭引導成片聲軌。服務後端使用同一影片端點，以選填的 `guide.kind` 與 `guide.data` 傳送有界的 RGB24 或 PCM。三種模式均已由正式 API 生成兩秒的有聲 MP4，並在輸出驗到首幀色塊、位移和變調。[複製完整欄位與範例](https://selfhost.momonong.me/#reference)
 
 文字請求範例。標頭使用 `Authorization: Bearer` 加上應用專用憑證，並附 `Content-Type: application/json` 和該次的 `Idempotency-Key`。
 
@@ -45,7 +47,7 @@
 }
 ```
 
-呼叫端設定有界連線／讀取逾時並關閉通用 POST 自動重試。文字只有收到 `503 model_loading`、`dispatched: false` 和 `Retry-After` 時，才依等待時間有界重試原請求並沿用原 key。斷線、逾時或結果不明時保留原 key 或影片 ID，依當前契約對帳，不改 key、換模型或改送雲端。影片的明確未接受狀態及下載範圍，以 [Selfhost API 文件](https://momonong.me/selfhost/#reference)為準。
+呼叫端設定有界連線／讀取逾時並關閉通用 POST 自動重試。文字只有收到 `503 model_loading`、`dispatched: false` 和 `Retry-After` 時，才依等待時間有界重試原請求並沿用原 key。斷線、逾時或結果不明時保留原 key 或影片 ID，依當前契約對帳，不改 key、換模型或改送雲端。影片的明確未接受狀態及下載範圍，以 [Selfhost API 文件](https://selfhost.momonong.me/#reference)為準。
 
 文字串流使用 `stream: true`，讀取 SSE 的 `choices[0].delta.content`；確認 `finish_reason` 及 `[DONE]` 後結束該段。若 finish_reason 為 `length`，可見文字可能尚未答完。
 

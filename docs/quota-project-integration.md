@@ -22,7 +22,9 @@
 
 ## 交給新專案的材料
 
-正式 API root：`https://momonong.me/quota/api/v1`。Python SDK：`api-quota-broker==2.0.0`，匯入 `quota_broker.client.ProjectClient`。這是 Quota 自有契約，不能只把 OpenAI／Gemini SDK 或 Node／OpenCode 的 `base_url` 指向它。
+查配額請開啟 [Quota 網站](https://quota.momonong.me/)。程式使用 `api-quota-broker==2.0.0` 的 `quota_broker.client.ProjectClient`。它有自己的契約，不能只改 OpenAI／Gemini SDK 或 Node／OpenCode 的 `base_url`。
+
+`QUOTA_BASE_URL` 必須和獨立核驗的 `trust-profile.json` 中的 `audience` 完全一致。下方範例沿用現行 SDK 的完整位址。即使子網域能讀取公開設定，也不把網站網址填入 SDK，不自行修改 profile 或清除信任狀態。
 
 向 Quota 維護者取得固定同版接入包 `quota-sdk-2.0.0-linux-x86_64-20261114.zip`；此包是個別交付產物，**沒有 PyPI 或 GitHub Release 下載入口**，不要求讀者存取維護者的本機路徑。已交付包 SHA-256：
 

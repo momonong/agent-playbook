@@ -270,3 +270,11 @@ Ubuntu 4090 桌機出現 CPU 過熱降頻後，使用者確認先完成兩項 P0
 使用者要求整理自架服務的用途、主機及核心功能，包括 LaTeX Workspace，並在不同網域的桌機與筆電同步，優先核對 4090 桌機的 Codex、Wisp、agy 等開發工具。[自架服務一覽](selfhost-services.md)收錄首頁入口、主機分工及停用狀態。[服務指南](../guides/service-integration.md)保留接入與維運契約的定位規則，[裝置同步](device-sync.md#開發工具如何找到服務清單)說明各工具的讀取與驗證界線。
 
 核心由 9,488 減至 9,472 bytes（UTF-8）。精簡按需閱讀的說明，新增查詢用途與主機的直接入口，讓只貼上核心的客戶端也能定位同版清單。服務內容留在指南快照，未改動模型分工、正式操作權限或裝置安全政策。
+
+## 2026-12-29 服務網站改用子網域
+
+使用者確認服務網站已改用子網域，要求修正 Playbook 並同步桌機與筆電。[自架服務一覽](selfhost-services.md)列出 19 個網站，補入知影注音與練習室。網站連結採用各站子網域，根網域仍提供首頁及公開目錄。目錄保留舊路徑供程式相容。
+
+依 `momonong/selfhost-servers` 已合併版本 `dcb855f99f6ac168c287c37bd97e997670dcfdd6` 的 `docs/service-subdomains-2026-12-13.md`、`config/service-subdomains.caddy` 和 `config/selfhost-inference.caddy` 核對映射。另比對當日公開目錄與匿名回應。[家用模型](home-model-api-integration.md)保留 API 前綴，[Quota](quota-project-integration.md)依可信 profile 選用 API 位址，[私人預覽](../guides/service-integration.md#私人-html-預覽html-preview)分開交付連結與固定客戶端的上傳位址。未變更服務、登入或網路設定。
+
+核心從 9,472 精簡至 9,469 bytes（UTF-8），將查詢網址納入既有服務清單入口，更新固定指南版本。網址及程式相容條件留在清單、接入文件和服務指南。

@@ -42,6 +42,10 @@ class InstallTests(unittest.TestCase):
         for guide in ('learning', 'external-execution'):
             name = f'guides/{guide}.md'
             self.assertEqual((snapshot / name).read_bytes(), (repo / name).read_bytes())
+        for name in ('skills/CONTEXT.md', 'docs/selfhost-services.md'):
+            self.assertIn(f'`{name}`'.encode(), core)
+            self.assertEqual((snapshot / name).read_bytes(), (repo / name).read_bytes())
+        self.assertEqual((snapshot / 'skills/README.md').read_bytes(), (repo / 'skills/README.md').read_bytes())
 
     def test_native_home_and_explicit_precedence(self):
         user = Path(self.temp.name).resolve()

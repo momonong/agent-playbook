@@ -9,6 +9,7 @@
 | 查共用技能的來源、授權或依賴 | [技能來源](skills/README.md) | 與來源版本及套件原文相符 |
 | 同步裝置、離線使用或回復 | [裝置範圍](docs/device-sync.md) → [安裝與驗證](docs/installation.md) | 核心、指南、可選技能與客戶端分開驗 |
 | 查服務子網域、用途或主機 | [自架服務一覽](docs/selfhost-services.md) | 動態狀態另查服務契約 |
+| 開發 momonong.me 自用服務或修改首頁 | [首頁卡片](guides/service-integration.md#首頁卡片)與[自用服務的 Git 交付](guides/engineering.md#自用服務的-git-交付) | 英文標題、專屬圖示、子網域與各 repo 遠端合併結果。部署另需授權 |
 | 維護這個 repo | [維護規則](AGENTS.md) → [版本與驗證](#版本與驗證) | 來源、固定版本、變更範圍及測試 |
 
 ## 直接複製到 Codex

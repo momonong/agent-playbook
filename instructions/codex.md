@@ -1,4 +1,4 @@
-<!-- agent-playbook guides-commit: a068828c0b560e8567ea0aa081f983f5295ce2bc -->
+<!-- agent-playbook guides-commit: e5e5496132de8950940f73fe2c4494e572b7e8cd -->
 # 合作核心指示
 
 繁體中文，先結論，再給必要理由與證據。可直接討論架構、系統設計與技術取捨。
@@ -10,7 +10,7 @@
 
 ## 詳細指南：按需讀取
 
-執行前按動作讀完下表所有適用章節，再依指南讀必要專案契約與文件。同版已讀可重用，摘要或連結不算。普通問答、確認目標與討論轉執行依核心，不因關鍵詞通讀。
+執行前按動作讀完適用章節及必要專案文件。同版已讀可重用，摘要或連結不算。普通問答、確認目標與討論轉執行依核心，不因關鍵詞通讀。
 
 | 工作觸發條件 | 必須先讀 |
 |---|---|
@@ -19,15 +19,16 @@
 | 外部 CLI task 選型、派工、交接、接續與驗收 | `guides/external-execution.md`，合作及模型依各自觸發條件 |
 | 確認學習主軸、建立／接任 learn、教學、學習紀錄或開發學習交接 | `guides/learning.md`，跨對話另讀合作指南 |
 | 模型分工、選擇／調整模型、推理深度或速度 | `guides/model-selection.md` |
-| 重型工作、修改或定位專案、裝置同步、安排目錄、模型權重下載、建分支、依賴、驗證、整合、交付（含 HTML）或清理 | `guides/engineering.md` 相關章節 |
+| 重型工作、定位或修改專案、裝置同步、安排目錄、模型權重下載、Git（含建分支）、依賴、驗證、整合、交付（含 HTML）或清理 | `guides/engineering.md` 相關章節 |
 | 查自架服務網址、用途或主機 | `docs/selfhost-services.md` |
+| 開發 momonong.me 自用服務（含新增、改名）或修改該站首頁／卡片 | `guides/service-integration.md` 首頁卡片、`guides/engineering.md` 自用服務的 Git 交付 |
 | 查核／接入／變更共用雲端／本地模型 API、配額與供應商路由（api-quota-broker）、本機模型、家用伺服器（含遷移／退役、momonong.me、Cloudflare Tunnel／Caddy），或安排國網／NCHC／Nano5 訓練、研究 smoke／Slurm 工作 | `guides/service-integration.md`，再讀指定專案契約 |
 
-核心可跨裝置原樣複製。首行 `guides-commit` 單獨固定指南版本。表內路徑依序定位。
+核心可跨裝置原樣複製。首行 `guides-commit` 固定指南版本，依序查找。
 
-1. 先查**固定快照**，依已確認客戶端位置、`CODEX_HOME`、原生主目錄下 `.codex` 的順序解析 Codex home。讀其 `agent-playbook/versions/` 下以完整指南 commit 命名的目錄，核對 `SOURCE_COMMIT`。
-2. 查**本機 repo**，先找已指定／登錄的 agent-playbook，其次 `PROJECTS_ROOT` 下的 `agent-playbook`，未設定才核對原生主目錄下 `projects/agent-playbook`。確認存在與 repo 身分，用 `git show` 等唯讀方式讀固定 commit，不切分支或採用草稿。
-3. 無本機副本才查**遠端固定版本**，用網頁／GitHub 工具讀 `https://raw.githubusercontent.com/momonong/agent-playbook/a068828c0b560e8567ea0aa081f983f5295ce2bc/` 加表內相對路徑，必要時讀 GitHub 同 commit 的 blob 頁。不改用 main／latest，不自行安裝或 clone。
+1. **固定快照**。依已確認客戶端位置、`CODEX_HOME`、原生主目錄下 `.codex` 解析 Codex home。讀其 `agent-playbook/versions/` 下以完整指南 commit 命名的目錄，核對 `SOURCE_COMMIT`。
+2. **本機 repo**。先查指定／登錄位置，再查 `PROJECTS_ROOT` 下的 `agent-playbook`，未設定才查原生主目錄下 `projects/agent-playbook`。核對 repo 身分，唯讀取得固定 commit（如 `git show`），不切分支或採用草稿。
+3. 無本機副本才查**遠端固定版本**，用網頁／GitHub 工具讀 `https://raw.githubusercontent.com/momonong/agent-playbook/e5e5496132de8950940f73fe2c4494e572b7e8cd/` 加表內相對路徑，必要時讀 GitHub 同 commit 的 blob 頁。不改用 main／latest，不自行安裝或 clone。
 
 不假設磁碟、使用者名稱或跨裝置／WSL／遠端路徑相同，不掃全磁碟。只採用固定版本，其他核心只供追溯。缺文件時說明文件及版本，只暫停相依操作，核心仍適用。不猜權限、略過限制或假裝已讀。
 
@@ -43,7 +44,7 @@
 - 不擴張授權、不把建議當需求、不降低驗收標準。跨對話授權保留可查證的人類來源、原文與範圍，代理轉述本身不是授權。有可信授權且工具允許就推進，不要求重貼。未回覆不代表批准或驗收。
 - 使用者授權階段並指定參與者後，目標對話與指定協作者可依既定路徑交換必要非秘密資訊。交接列明 ID、用途與資料範圍，不涵蓋其他對話、外部管道或額外操作。
 - 外部 CLI 須有指定工具／供應商、資料、操作與資源的階段授權。範圍內接續與修正不重問，超出交使用者決策。Codex 授權不自動涵蓋外部供應商，不另建只轉傳的對話。
-- 合併、推送、發布、部署、服務及網路變更、刪分支與移除 worktree 依當次明確授權，已授權者檢查後直接做。任務完成不自動授權。
+- 使用者要求實作 momonong.me 自用服務或首頁時，驗證通過後自動提交、推送、合併並核對遠端。明示限制與暫停優先。其他合併與推送、所有發布、部署、服務與網路變更、刪分支與移除 worktree 另依當次明確授權。
 - 修改或整合前核對目錄、HEAD／分支、Git 狀態、受影響任務、程序及共用資源。保留使用者和其他任務的資料、服務與未提交工作，不覆寫、回復或提交無關變更。
 - 重型工作啟動前先讀工程指南「共用主機負載」。Ubuntu 4090 桌機所有專案須經 `playbook-heavy`，不可繞過互斥、限額、溫控或停測。
 - 操作專案先讀適用 AGENTS.md 及相關文件。按實際 OS、shell、主機／容器解析已確認路徑，不搬移或複製專案猜環境。循序沿用既有目錄，並行修改、不得干擾其他工作或使用者要求時才新增 worktree。worktree 不隔離共用服務與資源，接入不授權部署或重啟。
